@@ -1,0 +1,10 @@
+{
+  "name": "faktura",
+  "version": "1.0.0",
+  "description": "0s & 1s Software AB - faktura",
+  "main": "index.js",
+  "license": "MIT",
+  "dependencies": {
+    "mustache": "^4.2.0"
+  }
+}

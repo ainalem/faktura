@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <title>{{ name }}</title>
+    <style>
+      @import url("https://rsms.me/inter/inter-ui.css");
+
+      body {
+        margin: 0;
+        font-size: 18px;
+        font-family: "Inter UI", sans-serif;
+      }
+
+      .brand {
+      }
+
+      .title {
+        margin: 20px 20px 0 auto;
+        float: right;
+        font-size: 40px;
+      }
+
+      .invoice {
+        margin: 100px 15px 0;
+      }
+
+      .terms {
+        margin: 40px 15px 0;
+      }
+
+      .specification {
+        background-color: #f2f2f2;
+        margin: 80px 15px 0 100px;
+        padding: 20px;
+        text-align: right;
+      }
+
+      .specification__table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+
+      .specification__col-left {
+        text-align: left;
+      }
+
+      .specification__table td,
+      .specification__table th {
+        padding: 10px;
+      }
+
+      .specification__table th {
+        border-bottom: 2px solid black;
+      }
+
+      .footer {
+        margin: 80px 15px 0;
+        text-align: left;
+      }
+
+      .footer__table {
+        width: 100%;
+      }
+
+      .footer__table th {
+        padding-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand">
+      <img class="brand-image" src="brand.svg" alt="" />
+      <div class="title">FAKTURA</div>
+    </div>
+    <div class="invoice">
+      <div>Fakturanummer: {{ invoiceNumber }}</div>
+      <div>Fakturadatum: {{ invoiceDate }}</div>
+      <hr />
+      <div>
+        {{ fullname }}<br />
+        {{#orgNumber}}{{ orgNumber }}<br />{{/orgNumber}} {{ address }}<br />
+        {{ zip }}
+      </div>
+    </div>
+    <div class="terms">
+      Period: {{ deliveryMonth }}<br />
+      Betalningsvilkor: 30 dagar<br />
+      Förfallodatum: {{ dueMonth }}<br />
+      Dröjesmålränta: 8% + referensränta
+    </div>
+    <div class="specification">
+      <table class="specification__table">
+        <tr class="specification__row-header">
+          <th class="specification__col-left">Specification</th>
+          <th>Timmar</th>
+          <th>á-pris</th>
+          <th>Summa</th>
+        </tr>
+        <tr>
+          <td class="specification__col-left">Utveckling av mjukvara</td>
+          <td>{{ hours }}</td>
+          <td>{{ price }} kr</td>
+          <td>{{ subtotal }} kr</td>
+        </tr>
+        <tr>
+          <td class="specification__col-left">Moms (25%)</td>
+          <td colspan="3">{{ vat }} kr</td>
+        </tr>
+        <tr>
+          <td class="specification__col-left">Att betala</td>
+          <td colspan="3">{{ total }} kr</td>
+        </tr>
+      </table>
+    </div>
+    <div class="footer">
+      <hr />
+      <table class="footer__table">
+        <tr>
+          <th>Adress</th>
+          <th>Kontakt</th>
+          <th>VAT-nr</th>
+          <th>Bankgiro</th>
+        </tr>
+        <tr>
+          <td>0s & 1s Software AB</td>
+          <td>0765383311</td>
+          <td>SE559012432601</td>
+          <td>676-8246</td>
+        </tr>
+        <tr>
+          <td>559012-4326</td>
+          <td>mikael.ainalem@gmail.com</td>
+        </tr>
+        <tr>
+          <td>Segelmakaregränd 5</td>
+        </tr>
+        <tr>
+          <td>234 40 Lomma</td>
+        </tr>
+        <tr>
+          <td>Godkänd för F-skatt</td>
+        </tr>
+      </table>
+    </div>
+  </body>
+</html>
